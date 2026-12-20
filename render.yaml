@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: hehuan-detective
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: AI_BASE_URL
+        sync: false
+      - key: AI_MODEL
+        sync: false
+      - key: AI_API_KEY
+        sync: false
+      - key: OWNER_CODE
+        sync: false
+      - key: SITE_PASSWORD
+        sync: false

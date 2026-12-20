@@ -1,0 +1,20 @@
+{
+  "name": "hehuan-detective",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "description": "合欢歡の侦探所：输入公司名称，自动联网初筛的求职工具（第一步）",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:e2e": "node scripts/e2e-first-step.mjs",
+    "test:e2e:risky": "node scripts/e2e-risky.mjs",
+    "test:e2e:supplement": "node scripts/e2e-supplement.mjs",
+    "test:e2e:user-example": "node scripts/e2e-user-example.mjs",
+    "test:e2e:second": "node scripts/e2e-second-gate.mjs",
+    "test:e2e:second-mobile": "node scripts/e2e-second-mobile.mjs"
+  }
+}

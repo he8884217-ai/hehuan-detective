@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e05a92">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="侦探所">
+  <title>合欢歡の侦探所 · 公司初筛</title>
+  <meta name="description" content="合欢歡の侦探所：输入公司名，自动查公开资料，30秒完成初查极简初筛。">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="合欢歡の侦探所 首页">
+        <img src="/assets/logo.svg" alt="" class="brand-mark">
+        <span class="brand-text">
+          <strong>合欢歡の侦探所</strong>
+          <small>COMPANY PRECHECK STUDIO</small>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="主导航">
+        <button class="nav-item active" type="button" data-go-home data-nav="home">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1v-8.5Z"/></svg>
+          <span>侦探工作台</span>
+          <i></i>
+        </button>
+        <button class="nav-item" type="button" data-nav="archives">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5h6l2 2h9v9.2a1.3 1.3 0 0 1-1.3 1.3H4.8a1.3 1.3 0 0 1-1.3-1.3V7.5Zm4 6.2h9m-9 3h6"/></svg>
+          <span>调查档案</span>
+          <em id="nav-archive-count">0/10</em>
+        </button>
+        <button class="nav-item" type="button" data-nav="verifications">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 19 6v5.5c0 4.4-2.8 7.7-7 9.5-4.2-1.8-7-5.1-7-9.5V6l7-2.5Zm-3 8.7 2.1 2.1 4-4.2"/></svg>
+          <span>我的核验记录</span>
+          <em id="nav-verify-count">0/10</em>
+        </button>
+        <button class="nav-item" type="button" data-nav="compare">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h7v12H4zM13 6h7v12h-7zM7.5 10h0m9 3h0"/></svg>
+          <span>短名单对比</span>
+          <em id="nav-compare-count">0/3</em>
+        </button>
+        <button class="nav-item" type="button" data-nav="settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19 13.5v-3l-1.8-.6a7 7 0 0 0-.7-1.6l.9-1.7-2.1-2.1-1.7.9a7 7 0 0 0-1.6-.7L11.4 3h-3l-.6 1.8a7 7 0 0 0-1.6.7l-1.7-.9L2.4 6.7l.9 1.7a7 7 0 0 0-.7 1.6L1 10.5v3l1.8.6a7 7 0 0 0 .7 1.6l-.9 1.7 2.1 2.1 1.7-.9a7 7 0 0 0 1.6.7l.6 1.8h3l.6-1.8a7 7 0 0 0 1.6-.7l1.7.9 2.1-2.1-.9-1.7a7 7 0 0 0 .7-1.6l1.8-.7Z"/></svg>
+          <span>设置</span>
+          <em>AI</em>
+        </button>
+        <button class="nav-item" type="button" data-nav="docs">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h9.5a2.5 2.5 0 0 1 2.5 2.5v12.5H8A3 3 0 0 1 5 16.5v-12Z"/><path d="M5 16.5A2.5 2.5 0 0 1 7.5 14H17"/><path d="M8.5 8.5h5m-5 3h3"/></svg>
+          <span>相关资源</span>
+          <em>Docs</em>
+        </button>
+      </nav>
+
+      <div class="sidebar-progress">
+        <div class="progress-kicker"><span class="pulse-dot"></span> 当前调查工具</div>
+        <strong id="side-progress-title">1 · 初查 · 基础筛查</strong>
+        <p id="side-progress-desc">只看公开基础信息，先把明显不合适的挡在门外。</p>
+        <div class="steps" id="side-steps"><span class="on">1</span><i></i><span>2</span></div>
+        <small id="side-progress-note">初查通过后，进入复查继续了解。</small>
+      </div>
+
+      <div class="sidebar-foot">
+        <span><i class="online-dot"></i> 公开检索通道</span>
+        <small>客户端 v0.2 · 公网版</small>
+      </div>
+    </aside>
+
+    <div class="main-shell">
+      <header class="topbar">
+        <div class="crumbs">
+          <span>侦探工作台</span>
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="m4 2.5 3.5 3.5L4 9.5"/></svg>
+          <strong id="crumb-current">初查 · 极简初筛</strong>
+        </div>
+        <div class="topbar-right">
+          <span class="secure-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 10V7.8a4.5 4.5 0 0 1 9 0V10m-10.2 0h11.4a1 1 0 0 1 1 1v8.2a1 1 0 0 1-1 1H6.3a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1Z"/></svg> 隐私优先 · 只查公开资料</span>
+          <span class="today" id="today-label"></span>
+        </div>
+      </header>
+
+      <main class="main">
+        <!-- 首页 -->
+        <section class="view home-view" id="view-home">
+          <div class="hero">
+            <div class="hero-copy">
+              <div class="eyebrow"><span></span> 合欢歡の侦探所 · 初查</div>
+              <img class="sticker sticker-star" src="assets/stickers/star.svg" alt="" aria-hidden="true">
+              <img class="sticker sticker-heart" src="assets/stickers/heart.svg" alt="" aria-hidden="true">
+              <div class="hero-intro">
+                <img class="hero-avatar" src="assets/avatars/master.jpg" alt="主人 合欢歡 的头像">
+                <div class="hero-bubble">
+                  <strong>合欢歡</strong>
+                  <p>你好呀，我是这间侦探所的主人。把公司名字交给我，我先替你把公开资料翻一遍——查到什么、没查到什么，都如实告诉你，再陪你去官方入口核对。</p>
+                  <p class="bubble-tip">侦探小抄：全称最准，简称也能查；看到「待核对」别慌，可以自己补充。</p>
+                </div>
+              </div>
+
+              <div class="resume-banner" id="resume-banner" hidden></div>
+
+              <form class="search-console" id="search-form" autocomplete="off">
+                <label for="company-input">公司名称</label>
+                <div class="search-row">
+                  <span class="search-glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.5 15.5 5 5"/></svg></span>
+                  <input id="company-input" name="company" type="text" maxlength="60" placeholder="输入公司全称，或「京东」这样的简称" aria-describedby="search-hint" />
+                  <button class="primary-btn" id="search-btn" type="submit">
+                    <span class="btn-label">开始调查</span>
+                    <span class="btn-loader" aria-hidden="true"></span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-6 6 6-6 6"/></svg>
+                  </button>
+                </div>
+                <div class="search-hint" id="search-hint">
+                  <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 19 6v5.5c0 4.4-2.8 7.7-7 9.5-4.2-1.8-7-5.1-7-9.5V6l7-2.5Zm-3 8.7 2.1 2.1 4-4.2"/></svg> 全称更精准，简称也能查</span>
+                  <span>支持公司全称 / 简称 / 品牌名</span>
+                </div>
+                <div class="form-error" id="search-error" role="alert" hidden></div>
+              </form>
+
+              <div class="examples">
+                <span>不知道怎么写？试试</span>
+                <button type="button" data-example="京东">京东</button>
+                <button type="button" data-example="北京京东世纪贸易有限公司">北京京东世纪贸易有限公司</button>
+              </div>
+              <div class="record-import-row">
+                <button class="ghost-btn" type="button" id="import-record-btn">导入调查记录</button>
+                <input type="file" id="import-record-file" accept=".json,application/json" hidden>
+                <span>之前下载过记录？导入后直接回到复查，继续复核。</span>
+              </div>
+              <div class="credits" aria-label="参与创作">
+                <span class="credits-title">参与创作</span>
+                <span class="credit"><img src="assets/avatars/master.jpg" alt="合欢歡头像"><b>合欢歡</b><small>主人</small></span>
+                <span class="credit"><img src="assets/avatars/gemini.jpg" alt="Gemini头像"><b>Gemini</b><small>方案</small></span>
+                <span class="credit"><img src="assets/avatars/glm.jpg" alt="GLM头像"><b>GLM</b><small>优化</small></span>
+                <span class="credit"><img src="assets/avatars/dsh.jpg" alt="DeepSeek Harness头像"><b>DeepSeek Harness</b><small>搭建平台（MVP）</small></span>
+              </div>
+                          </div>
+
+            <aside class="hero-side" aria-label="调查说明">
+              <div class="dossier">
+                <div class="dossier-top">
+                  <span>FILE NO. 001</span>
+                  <span class="dossier-chip">FIRST GATE</span>
+                </div>
+                <div class="dossier-flower" aria-hidden="true">
+                  <svg viewBox="0 0 160 160">
+                    <g fill="none" stroke="currentColor" stroke-width="1.2">
+                      <circle cx="80" cy="80" r="61" opacity=".28"/>
+                      <circle cx="80" cy="80" r="49" opacity=".16" stroke-dasharray="2 5"/>
+                      <path d="M80 80 25 42M80 80l-12 58m12-58 36 42" opacity=".22"/>
+                    </g>
+                    <g fill="#d9b278" opacity=".86">
+                      <ellipse cx="80" cy="66" rx="6.8" ry="18" transform="rotate(0 80 80)"/>
+                      <ellipse cx="80" cy="94" rx="6.8" ry="18" transform="rotate(0 80 80)"/>
+                      <ellipse cx="66" cy="80" rx="18" ry="6.8"/>
+                      <ellipse cx="94" cy="80" rx="18" ry="6.8"/>
+                      <ellipse cx="70" cy="70" rx="6" ry="17" transform="rotate(45 80 80)"/>
+                      <ellipse cx="70" cy="90" rx="6" ry="17" transform="rotate(-45 80 80)"/>
+                    </g>
+                    <circle cx="80" cy="80" r="8" fill="#102b26"/>
+                    <circle cx="80" cy="80" r="3" fill="#f5e8ca"/>
+                  </svg>
+                </div>
+                <div class="dossier-title">初查</div>
+                <h3>30 秒基础筛查</h3>
+                <p class="dossier-desc">先排除明显风险，再决定要不要继续投入时间。</p>
+                <ul>
+                  <li><span>01</span> 自动查找公开基本信息</li>
+                  <li><span>02</span> 多个候选主体，由你确认</li>
+                  <li><span>03</span> 你还需回答两件小事</li>
+                </ul>
+                <div class="dossier-stamp"><span>仅作初筛参考</span><b>去了解，不盲信。</b></div>
+              </div>
+            </aside>
+          </div>
+
+          <div class="principles">
+            <div class="principle">
+              <span class="principle-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.4l6.1-.8L12 3Z"/></svg></span>
+              <div><strong>不让你做表格机器</strong><p>信用代码、法人、成立日期这些公开信息，由侦探所自己查。</p></div>
+            </div>
+            <div class="principle">
+              <span class="principle-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v11H9l-5 4v-15Z"/><path d="M8 9h8m-8 3.5h5"/></svg></span>
+              <div><strong>说话温柔，风险不瞒你</strong><p>不吓唬，也不粉饰。哪里该停、为什么停，明明白白写给你。</p></div>
+            </div>
+            <div class="principle">
+              <span class="principle-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 19 6v5.5c0 4.4-2.8 7.7-7 9.5-4.2-1.8-7-5.1-7-9.5V6l7-2.5Z"/><path d="m9 12 2.1 2.1 4-4.2"/></svg></span>
+              <div><strong>查不到就直说</strong><p>不编造。必要信息自动查不到时，会告诉你缺什么，并请你补充。</p></div>
+            </div>
+          </div>
+          <p class="home-footnote">当前为第一阶段 · 只做初查。自动结果是公开网页摘要线索，不替代官方登记、司法查询与书面合同。</p>
+        </section>
+
+        <!-- 候选结果 -->
+        <section class="view candidates-view" id="view-candidates" hidden>
+          <button class="back-link" type="button" data-go-home>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg> 重新输入
+          </button>
+          <div class="view-heading">
+            <div>
+              <div class="eyebrow"><span></span> 主体辨认</div>
+              <h2>找到 <em id="candidate-count">0</em> 个相关主体</h2>
+              <p>和「<strong id="candidate-query"></strong>」相关的公司可能不止一家。请选你正在接触或准备签约的那一家，我再往下查。</p>
+            </div>
+            <span class="heading-seal">候选列表</span>
+          </div>
+          <div class="candidate-list" id="candidate-list"></div>
+          <p class="source-note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8.5v.2"/></svg> 候选来自公开搜索结果的识别，不代表官方完整性。若没有你要找的公司，可以返回改用更完整的全称。</p>
+        </section>
+
+        <!-- 查询中 -->
+        <section class="view loading-view" id="view-loading" hidden>
+<div class="loading-card">
+<div class="detective-mascot" aria-hidden="true">
+  <img class="mascot-sticker mascot-note" src="assets/stickers/note.svg" alt="">
+  <img class="mascot-sticker mascot-star" src="assets/stickers/star.svg" alt="">
+  <svg viewBox="0 0 170 150">
+    <ellipse class="mascot-shadow" cx="82" cy="134" rx="36" ry="7"/>
+    <g class="mascot-body">
+      <g class="mascot-ear mascot-ear-l"><path class="ear-fill" d="M48 48 L40 14 L74 34 Z"/><path class="ear-inner" d="M52 42 L47 24 L66 34 Z"/></g>
+      <g class="mascot-ear mascot-ear-r"><path class="ear-fill" d="M116 48 L124 14 L90 34 Z"/><path class="ear-inner" d="M112 42 L117 24 L98 34 Z"/></g>
+      <circle class="mascot-head" cx="82" cy="84" r="43"/>
+      <path class="mascot-headmark" d="M74 46 q8 -7 16 0"/>
+      <g class="mascot-face">
+        <g class="mascot-eyes">
+          <circle class="eye" cx="66" cy="82" r="4.8"/>
+          <circle class="eye" cx="98" cy="82" r="4.8"/>
+        </g>
+        <circle class="blush" cx="55" cy="93" r="5.5"/>
+        <circle class="blush" cx="109" cy="93" r="5.5"/>
+        <path class="mouth" d="M73 92 q4.5 5 9 0 q4.5 5 9 0"/>
+        <g class="mascot-whiskers">
+          <line x1="43" y1="84" x2="55" y2="86"/>
+          <line x1="43" y1="93" x2="55" y2="93"/>
+          <line x1="121" y1="84" x2="109" y2="86"/>
+          <line x1="121" y1="93" x2="109" y2="93"/>
+        </g>
+      </g>
+      <ellipse class="mascot-paw" cx="104" cy="116" rx="13" ry="9"/>
+      <g class="mascot-lens">
+        <line x1="116" y1="106" x2="131" y2="120"/>
+        <circle cx="138" cy="126" r="12"/>
+      </g>
+    </g>
+  </svg>
+  <div class="mascot-bubble" id="mascot-bubble">马上出发…</div>
+</div>
+            <div class="eyebrow centered"><span></span> 正在公开检索 <span></span></div>
+            <h2 id="loading-title">正在寻找相关公司…</h2>
+            <p id="loading-text">正在读取公开页面里的公司名称，请稍等片刻。</p>
+            <div class="loading-steps" id="loading-steps"></div>
+            <button class="text-btn" type="button" id="cancel-loading">返回工作台</button>
+          </div>
+        </section>
+
+        <!-- 初查 -->
+        <section class="view stage-view" id="view-stage" hidden>
+          <div id="stage-content"></div>
+        </section>
+
+        <!-- 复查：公开背景 + 招聘文案 + 最后的面谈卡 -->
+        <section class="view second-view" id="view-second" hidden>
+          <div id="second-content"></div>
+        </section>
+
+        <!-- 复核 -->
+        <section class="view third-view" id="view-third" hidden>
+          <div id="third-content"></div>
+        </section>
+
+        <!-- 结案总结（不是第四关） -->
+        <section class="view closing-view" id="view-closing" hidden>
+          <div id="closing-content"></div>
+        </section>
+
+        <!-- 文档 · 简介 / 提建议 / 充电 -->
+        <section class="view docs-view" id="view-docs" hidden>
+          <div id="docs-content"></div>
+        </section>
+
+        <!-- 调查档案 -->
+        <section class="view archives-view" id="view-archives" hidden>
+          <div id="archives-content"></div>
+        </section>
+
+        <!-- 我的核验记录 -->
+        <section class="view verifications-view" id="view-verifications" hidden>
+          <div id="verifications-content"></div>
+        </section>
+
+        <!-- 短名单对比 -->
+        <section class="view compare-view" id="view-compare" hidden>
+          <div id="compare-content"></div>
+        </section>
+
+        <!-- 全局设置 -->
+        <section class="view settings-view" id="view-settings" hidden>
+          <div id="settings-content"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
